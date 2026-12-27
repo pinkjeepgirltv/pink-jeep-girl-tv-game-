@@ -16,3 +16,4 @@ io.on('connection',s=>{
  s.on('disconnect',()=>{let r=rooms.get(s.data.room);if(!r)return;let idx=r.players.findIndex(p=>p.id===s.id);if(idx<0)return;let p=r.players[idx];r.players.splice(idx,1);for(let k in r.properties)if(r.properties[k]===s.id)delete r.properties[k];if(!r.players.length){rooms.delete(r.code);return}if(r.host===s.id){r.host=r.players[0].id;log(r,r.players[0].name+' is now host')}if(idx<r.turn)r.turn--;if(r.turn>=r.players.length)r.turn=0;log(r,p.name+' left the game');publish(r)})
 });
 server.listen(process.env.PORT||3000,()=>console.log('Dream City running'));
+app.get('/', (req, res) => res.sendFile(require('path').join(__dirname, 'index.html')));
